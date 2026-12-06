@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albion Ferati · Medizininformatik</title>
+<meta name="description" content="Albion Ferati – Medizininformatik-Student an der ZHAW aus St. Gallen. Sucht eine Werkstudentenstelle in Spital, Health-IT oder Medtech.">
+<meta property="og:title" content="Albion Ferati · Medizininformatik">
+<meta property="og:image" content="assets/albion-portrait.jpg">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Cpath d='M4 17h7l2-5 3 10 3-12 2 7h7' fill='none' stroke='%236ea8ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --text:#ededed; --muted:#9d9da3; --faint:#67676e; --line:rgba(255,255,255,.08);
+    --card:rgba(255,255,255,.028); --card-hi:rgba(255,255,255,.05); --accent:#6ea8ff; --accent-dim:rgba(110,168,255,.12); --red:#ff7a6b; --amber:#f2c27b;
+    --head:"Space Grotesk", Inter, system-ui, sans-serif;
+    --body:Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  html[data-lang="de"] [lang="en"]:not(html), html[data-lang="en"] [lang="de"]:not(html){display:none !important}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#08162e}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%, transparent 0%, rgba(10,10,11,.5) 65%, rgba(10,10,11,.92) 100%)}
+  .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 28px}
+  .skip{position:absolute;left:-999px;top:12px;background:var(--text);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:9}
+  .skip:focus{left:12px}
+
+  .bar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,11,.55);border-bottom:1px solid transparent;transition:border-color .3s}
+  .bar.on{border-bottom-color:var(--line)}
+  .bar .in{max-width:820px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+  .mark{font:500 14px var(--head);letter-spacing:.2px;opacity:0;transition:opacity .3s}
+  .bar.on .mark{opacity:1}
+  .lang{display:flex;gap:2px;font:500 12px/1 var(--mono);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .lang button{all:unset;cursor:pointer;padding:6px 9px;border-radius:5px;color:var(--faint)}
+  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--text)}
+
+  .hero{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center;padding:40px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:1fr clamp(120px,28vw,260px);gap:clamp(20px,5vw,48px);align-items:center}
+  .status{display:inline-flex;align-items:center;gap:9px;font:500 12.5px var(--mono);color:var(--accent);border:1px solid rgba(110,168,255,.25);background:var(--accent-dim);padding:7px 12px;border-radius:999px}
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:beat 1.1s infinite}
+  @keyframes beat{0%,100%{opacity:.35;transform:scale(.85)}12%{opacity:1;transform:scale(1.2)}24%{opacity:.6}36%{opacity:1;transform:scale(1.05)}}
+  h1{font:500 clamp(48px,8vw,84px)/.98 var(--head);letter-spacing:-2px;margin:22px 0 18px}
+  .tagline{font-size:clamp(17px,2vw,20px);line-height:1.5;color:var(--muted);max-width:30em;margin:0 0 30px}
+  .tagline b{color:var(--text);font-weight:500}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--body);padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);transition:background .2s,border-color .2s,transform .2s}
+  .btn:hover{background:var(--card-hi);border-color:rgba(255,255,255,.18);transform:translateY(-1px)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn.primary:hover{background:#fff}
+  .btn svg{width:15px;height:15px}
+  .photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.55))}
+  .photo span{position:absolute;left:14px;bottom:12px;z-index:1;font:500 12px var(--mono);color:#e6e6e6}
+  .glow{position:absolute;inset:-30px;z-index:-1;background:radial-gradient(circle at 50% 45%,rgba(110,168,255,.22),transparent 65%);filter:blur(10px)}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:64px}
+  .facts div{background:rgba(12,12,14,.85);padding:16px 18px}
+  .facts b{display:block;font:500 22px var(--head);letter-spacing:-.4px}
+  .facts span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .label{font:500 11.5px/1.2 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  .card p{margin:0}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{padding-left:16px;position:relative;margin:6px 0}
+  .card li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  nav.index{margin-top:14px}
+  nav.index ol{list-style:none;margin:0;padding:6px;display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  nav.index a{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-radius:10px;color:var(--muted);position:relative;transition:background .2s,color .2s}
+  nav.index a:hover,nav.index a.active{background:var(--card-hi);color:var(--text)}
+  nav.index a.active::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--accent)}
+  nav.index a span:last-child{font:400 12px var(--mono);color:var(--faint)}
+
+  section{padding:120px 0 0;scroll-margin-top:60px}
+  h2{font:500 34px/1.1 var(--head);letter-spacing:-.8px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 30px;max-width:38em}
+  p{margin:0 0 14px}
+  .about{font-size:18px;line-height:1.7;color:#d6d6da;max-width:36em}
+  .about p{margin:0 0 18px}
+  .about b{color:var(--text);font-weight:500}
+
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13.5px;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+  .skill-note{font-size:14px;color:var(--muted);margin:14px 0 0 !important}
+
+  .project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:16px}
+  .ptop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{font:500 11.5px var(--mono);padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .pill.live{color:var(--accent);border-color:rgba(110,168,255,.3);background:var(--accent-dim)}
+  .project h3{font:500 24px/1.2 var(--head);letter-spacing:-.4px;margin:0 0 10px}
+  .project p{color:#cfcfd4}
+  .project .why{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px;margin:14px 0 0}
+  .demo{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:rgba(8,8,10,.75);overflow:hidden}
+  .demo-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--faint)}
+  .demo-body{padding:16px}
+  .btn-sm{all:unset;cursor:pointer;font:500 12px var(--mono);color:var(--muted);padding:4px 9px;border:1px solid var(--line);border-radius:6px}
+  .btn-sm:hover{color:var(--text)}
+
+  .march{display:grid;grid-template-columns:1fr 170px;gap:16px}
+  .steps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+  .step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .2s,background .2s}
+  .step.done{border-color:rgba(110,168,255,.35);background:var(--accent-dim)}
+  .step.cur{border-color:rgba(255,255,255,.25)}
+  .step .h{display:flex;align-items:center;gap:10px;font-size:14px}
+  .step .k{font:500 15px var(--mono);color:var(--accent);width:16px}
+  .step time{margin-left:auto;font:400 11.5px var(--mono);color:var(--faint)}
+  .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .opts button{all:unset;cursor:pointer;font-size:12.5px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);color:#d4d4d8}
+  .opts button:hover{background:var(--card-hi)}
+  .body-map{text-align:center}
+  .body-map svg{width:100%;max-width:170px;cursor:crosshair}
+  .body-map .part{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.2);stroke-width:1;transition:fill .2s}
+  .body-map .part:hover{fill:rgba(255,122,107,.18)}
+  .body-map small{display:block;font:400 11.5px var(--mono);color:var(--faint);margin-top:6px}
+  .card-out{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font:400 12.5px/1.65 var(--mono);color:#cfcfd4;min-height:24px}
+  .card-out b{color:var(--accent);font-weight:500}
+  .card-out .inj{color:var(--red)}
+
+  .squat{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
+  .stage{position:relative;border-radius:10px;overflow:hidden;background:#050506;aspect-ratio:4/3}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.55;display:none}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .stage.cam canvas{transform:scaleX(-1)}
+  .readout{display:grid;gap:8px}
+  .metric{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted)}
+  .metric b{font:500 20px var(--head);color:var(--text)}
+  .fb{font:500 13px/1.45 var(--mono);padding:10px 12px;border-radius:8px;background:var(--accent-dim);color:var(--accent);min-height:42px}
+  .fb.warn{background:rgba(242,194,123,.12);color:var(--amber)}
+  .hint{font-size:12.5px;color:var(--faint);margin:2px 0 0 !important}
+  .field{display:block;margin-bottom:14px;font-size:13px;color:var(--muted)}
+  .field b{display:flex;justify-content:space-between;font:500 13px var(--mono);color:var(--text);margin-bottom:6px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  pre.json{margin:0;font:400 12px/1.55 var(--mono);color:#cfcfd4;white-space:pre;overflow:auto;max-height:250px;background:rgba(0,0,0,.35);border-radius:8px;padding:12px}
+  .j-k{color:#c4a7ff}.j-s{color:var(--accent)}.j-n{color:var(--amber)}
+  .flag{display:inline-block;font:500 11px var(--mono);padding:3px 7px;border-radius:4px}
+  .flag.ok{background:var(--accent-dim);color:var(--accent)}
+  .flag.warn{background:rgba(242,194,123,.14);color:var(--amber)}
+
+  .term{font:400 13px/1.7 var(--mono);color:#cfcfd4}
+  .term .p{color:var(--faint)} .term .c{color:var(--amber)} .term .e{color:var(--red)} .term .o{color:var(--accent)}
+  .term input{all:unset;width:70%;color:var(--text);caret-color:var(--accent)}
+
+  .tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none}
+  .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line) 40%)}
+  .tl li{position:relative;padding:0 0 30px}
+  .tl li::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
+  .tl li.now::before{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+  .tl .meta{font:400 12.5px var(--mono);color:var(--faint);margin:0 0 2px}
+  .tl h3{font:500 17px/1.35 var(--body);margin:0}
+  .tl .org{color:var(--muted);font-size:15px;margin:2px 0 0}
+  .grades{display:flex;gap:18px;margin-top:8px}
+  .grades span{font-size:12.5px;color:var(--muted)}
+  .grades b{font:500 18px var(--head);color:var(--text);margin-right:4px}
+
+  .outside{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+  .outside img{width:110px;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}
+  .langs{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+  .langs span:nth-child(even){color:var(--muted)}
+
+  footer{padding:130px 0 50px}
+  footer h2{font-size:clamp(30px,5vw,44px);max-width:15em;margin-bottom:24px}
+  footer .end{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);font:400 12px var(--mono);color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.status i{animation:none}html{scroll-behavior:auto}}
+  @media (max-width:760px){
+    .hero{min-height:auto;padding-top:24px}
+    .facts{grid-template-columns:1fr 1fr}
+    .status{font-size:11px}
+    .photo{border-radius:16px}
+    .photo span{display:none}
+    .duo,.skills,.squat,.march{grid-template-columns:1fr}
+    .body-map svg{max-width:140px}
+    section{padding-top:90px}
+    .project{padding:22px}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
+
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="mark" href="#top">Albion Ferati</a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="status"><i></i><span lang="de">Offen für Werkstudentenstelle &amp; Praktikum</span><span lang="en">Open to student jobs &amp; internships</span></span>
+          <h1>Albion<br>Ferati</h1>
+          <p class="tagline" lang="de"><b>Medizininformatik-Student an der ZHAW.</b> Vorher drei Jahre im Gesundheitsbereich und Sanitäter in der Armee. Jetzt lerne ich, die Software dafür zu bauen.</p>
+          <p class="tagline" lang="en"><b>Medical informatics student at ZHAW.</b> Three years in health before that, and a medic in the army. Now I’m learning to build the software behind care.</p>
+          <div class="btns">
+            <a class="btn primary" href="mailto:albionferati6@icloud.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+            <a class="btn" href="https://www.linkedin.com/in/albion-ferati-529125303/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+            <a class="btn" href="assets/Albion_Ferati_Lebenslauf.pdf" lang="de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Lebenslauf</a>
+            <a class="btn" href="assets/Albion_Ferati_CV_EN.pdf" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>CV</a>
+          </div>
+        </div>
+        <div class="photo-wrap reveal" style="position:relative">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="photo">
+            <img src="assets/albion-portrait.webp" alt="Albion Ferati" width="800" height="1000">
+            <span>St. Gallen, CH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts reveal">
+        <div><b>3</b><span lang="de">Jahre Lehre im Gesundheitsbereich</span><span lang="en">years of training in health</span></div>
+        <div><b lang="de">Sanitäter</b><b lang="en">Medic</b><span lang="de">Schweizer Armee</span><span lang="en">Swiss Armed Forces</span></div>
+        <div><b>5.4</b><span lang="de">Berufskenntnisse im EFZ</span><span lang="en">vocational knowledge grade</span></div>
+        <div><b>4</b><span lang="de">Sprachen</span><span lang="en">languages</span></div>
+      </div>
+    </div>
+
+    <div class="duo reveal">
+      <div class="card">
+        <p class="label" lang="de">Aktuell</p><p class="label" lang="en">Currently</p>
+        <p lang="de">1. Semester Medizininformatik an der ZHAW. Nebenbei leite ich Kurse bei der Wellcome Fit AG in St. Gallen, unter anderem Hyrox.</p>
+        <p lang="en">First semester of Medical Informatics at ZHAW. On the side I teach classes at Wellcome Fit AG in St. Gallen, including Hyrox.</p>
+      </div>
+      <div class="card">
+        <p class="label" lang="de">Ich suche</p><p class="label" lang="en">Looking for</p>
+        <ul lang="de"><li>Werkstudentenstelle mit ca. 20 % in Spital, Health-IT, Medtech oder Start-up</li><li>Praktikum im Praxissemester ab Februar 2028</li></ul>
+        <ul lang="en"><li>Part-time student role (~20%) in a hospital, health IT, medtech or a start-up</li><li>Internship for my practical semester from February 2028</li></ul>
+      </div>
+    </div>
+
+    <nav class="index reveal" aria-label="Sections">
+      <ol>
+        <li><a href="#about"><span lang="de">Über mich</span><span lang="en">About</span><span>01</span></a></li>
+        <li><a href="#projects"><span lang="de">Projekte</span><span lang="en">Projects</span><span>02</span></a></li>
+        <li><a href="#skills"><span>Skills</span><span>03</span></a></li>
+        <li><a href="#path"><span lang="de">Werdegang</span><span lang="en">Path</span><span>04</span></a></li>
+      </ol>
+    </nav>
+
+    <section id="about" class="reveal">
+      <h2 lang="de">Über mich</h2><h2 lang="en">About</h2>
+      <div class="about" lang="de">
+        <p>Ich bin 22 und komme aus St. Gallen. In meiner Lehre als Fachmann Bewegungs- und Gesundheitsförderung habe ich drei Jahre lang Trainingspläne geschrieben, Tests gemacht und Menschen begleitet, die gesünder werden wollten.</p>
+        <p>Als <b>Sanitäter in der Armee</b> habe ich gesehen, wie viel an einer sauberen Übergabe hängt und wie vieles davon heute noch auf Papier passiert.</p>
+        <p>Darum studiere ich <b>Medizininformatik</b>. Ich will Systeme bauen, die im Alltag wirklich helfen, weil ich weiss, wie es auf der anderen Seite des Bildschirms aussieht.</p>
+      </div>
+      <div class="about" lang="en">
+        <p>I’m 22 and from St. Gallen. During my apprenticeship as a health and exercise specialist I spent three years writing training plans, running assessments and coaching people who wanted to get healthier.</p>
+        <p>As an <b>army medic</b> I saw how much depends on a clean handover, and how much of it still happens on paper.</p>
+        <p>That’s why I study <b>medical informatics</b>. I want to build systems that actually help day to day, because I know what it looks like on the other side of the screen.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="reveal" lang="de">Projekte</h2><h2 class="reveal" lang="en">Projects</h2>
+      <p class="lead reveal" lang="de">Ich stehe am Anfang. Die Demos sind frühe Prototypen, und du kannst sie direkt hier ausprobieren.</p>
+      <p class="lead reveal" lang="en">I’m just getting started. The demos are early prototypes, and you can try them right here.</p>
+
+      <article class="project reveal">
+        <div class="ptop"><span class="pill live" lang="de">In Arbeit · Eigeninitiative</span><span class="pill live" lang="en">In progress · own initiative</span><span class="pill">Web · <span lang="de">Notfallmedizin</span><span lang="en">Emergency care</span></span></div>
+        <h3 lang="de">MARCH digital: die Patientenkarte für die Sanität</h3>
+        <h3 lang="en">MARCH digital: a casualty card for army medics</h3>
+        <p lang="de">In der Sanität arbeiten wir nach dem <b>MARCH</b>-Schema: Massive Bleeding, Airway, Respiration, Circulation, Head. Am Schluss wird alles dokumentiert, also wo die Verletzungen sind, was gemacht wurde und wann. Heute passiert das auf Papier. Ich baue eine digitale Version, die wie ein kleines Patientendossier funktioniert: schneller erfasst, lesbar und bereit für die Übergabe.</p>
+        <p lang="en">As army medics we work with the <b>MARCH</b> protocol: Massive bleeding, Airway, Respiration, Circulation, Head. At the end everything gets documented: where the injuries are, what was done and when. Today that happens on paper. I’m building a digital version that works like a small patient record: faster to fill in, readable and ready for handover.</p>
+        <p class="why" lang="de">Ich mache das aus eigener Initiative und nicht im Auftrag der Armee. Mein Ziel ist es, den Prototyp später der Sanität vorzustellen. Die Demo nutzt keine echten Patientendaten.</p>
+        <p class="why" lang="en">This is my own initiative, not an assignment from the army. My goal is to present the prototype to the medical service later. The demo uses no real patient data.</p>
+        <div class="demo">
+          <div class="demo-bar"><span><span id="mClock">00:00</span> · <span lang="de">Patient 1</span><span lang="en">Casualty 1</span></span><button class="btn-sm" id="mReset" type="button">Reset</button></div>
+          <div class="demo-body">
+            <div class="march">
+              <ol class="steps" id="mSteps"></ol>
+              <div class="body-map">
+                <svg viewBox="0 0 120 260" id="mBody" role="img" aria-label="Körperschema / body map">
+                  <circle class="part" data-de="Kopf" data-en="Head" cx="60" cy="24" r="17"/>
+                  <rect class="part" data-de="Hals" data-en="Neck" x="52" y="40" width="16" height="10" rx="3"/>
+                  <rect class="part" data-de="Brust" data-en="Chest" x="36" y="50" width="48" height="42" rx="10"/>
+                  <rect class="part" data-de="Bauch" data-en="Abdomen" x="38" y="92" width="44" height="36" rx="8"/>
+                  <rect class="part" data-de="Rechter Arm" data-en="Right arm" x="16" y="54" width="18" height="76" rx="9"/>
+                  <rect class="part" data-de="Linker Arm" data-en="Left arm" x="86" y="54" width="18" height="76" rx="9"/>
+                  <rect class="part" data-de="Rechtes Bein" data-en="Right leg" x="38" y="130" width="20" height="118" rx="10"/>
+                  <rect class="part" data-de="Linkes Bein" data-en="Left leg" x="62" y="130" width="20" height="118" rx="10"/>
+                  <g id="mMarks"></g>
+                </svg>
+                <small lang="de">Verletzung antippen</small><small lang="en">Tap to mark injury</small>
+              </div>
+            </div>
+            <div class="card-out" id="mOut" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="ptop"><span class="pill live" lang="de">In Arbeit</span><span class="pill live" lang="en">In progress</span><span class="pill">JavaScript · Google MediaPipe</span></div>
+        <h3 lang="de">Squat-Check: Bewegungsanalyse mit der Kamera</h3>
+        <h3 lang="en">Squat check: movement analysis with a camera</h3>
+        <p lang="de">Als Trainer und Hyrox-Kursleiter korrigiere ich jeden Tag Kniebeugen. Mit <b>Google MediaPipe</b> baue ich ein Programm, das die Bewegung über die Kamera erkennt, Knie- und Hüftwinkel misst und direkt Rückmeldung gibt: tief genug? Oberkörper zu weit vorne? Ich starte mit einer einzigen Übung, der Kniebeuge, und will diese richtig gut machen.</p>
+        <p lang="en">As a trainer and Hyrox coach I correct squats every day. With <b>Google MediaPipe</b> I’m building a program that tracks the movement through a camera, measures knee and hip angles and gives instant feedback: deep enough? Leaning too far forward? I’m starting with one exercise, the squat, and want to get it really right.</p>
+        <p class="why" lang="de">Die gleiche Technik kann in der Physiotherapie und Reha helfen, etwa bei Übungen zu Hause nach einer Knie-OP. Die Erkennung läuft komplett im Browser, und kein Video verlässt das Gerät.</p>
+        <p class="why" lang="en">The same technique can help in physiotherapy and rehab, for example with home exercises after knee surgery. Detection runs entirely in the browser, and no video ever leaves the device.</p>
+        <div class="demo">
+          <div class="demo-bar"><span id="sqMode" lang="de">Simulation</span><span id="sqModeEn" lang="en">Simulation</span><button class="btn-sm" id="sqCam" type="button"><span lang="de">Kamera starten</span><span lang="en">Start camera</span></button></div>
+          <div class="demo-body squat">
+            <div class="stage">
+              <video id="sqVideo" playsinline muted></video>
+              <canvas id="sqCanvas" width="480" height="360" aria-label="Pose"></canvas>
+            </div>
+            <div class="readout">
+              <div class="metric"><span lang="de">Kniewinkel</span><span lang="en">Knee angle</span><b id="sqKnee">–</b></div>
+              <div class="metric"><span lang="de">Oberkörper</span><span lang="en">Torso lean</span><b id="sqLean">–</b></div>
+              <div class="metric"><span lang="de">Wiederholungen</span><span lang="en">Reps</span><b id="sqReps">0</b></div>
+              <div class="fb" id="sqFb" aria-live="polite"></div>
+              <p class="hint" lang="de">Stell dich seitlich zur Kamera, sodass Hüfte, Knie und Fuss sichtbar sind.</p>
+              <p class="hint" lang="en">Stand side-on to the camera so hip, knee and ankle are visible.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="ptop"><span class="pill" lang="de">Abgeschlossen · ZHAW</span><span class="pill" lang="en">Done · ZHAW</span><span class="pill">Python · Scrum</span></div>
+        <h3 lang="de">Texteditor im Scrum-Team</h3><h3 lang="en">Text editor in a Scrum team</h3>
+        <p lang="de">Python-Kommandozeilen-Editor in einem 4er-Team mit einwöchigen Sprints. Ich habe den Befehl <code>ADD [n]</code> mit Eingabevalidierung umgesetzt.</p>
+        <p lang="en">Python command-line editor built by a team of four in one-week sprints. I implemented the <code>ADD [n]</code> command with input validation.</p>
+</article>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <p class="lead" lang="de">Zwei Welten, die ich zusammenbringen will.</p>
+      <p class="lead" lang="en">Two worlds I want to bring together.</p>
+      <div class="skills">
+        <div class="card">
+          <p class="label" lang="de">Informatik</p><p class="label" lang="en">Computing</p>
+          <div class="chips"><span>Python</span><span>SQL</span><span>Git</span><span>Scrum</span><span>HTML · CSS · JS</span><span>MediaPipe</span><span>Claude</span></div>
+          <p class="skill-note" lang="de">Ich nutze KI zum Lernen und Bauen. Code, den ich nicht verstehe, übernehme ich nicht.</p>
+          <p class="skill-note" lang="en">I use AI for learning and building. I don’t keep code I don’t understand.</p>
+        </div>
+        <div class="card">
+          <p class="label" lang="de">Gesundheit</p><p class="label" lang="en">Health</p>
+          <div class="chips"><span lang="de">Sanitätsdienst</span><span lang="en">Medic training</span><span>MARCH</span><span lang="de">Anatomie</span><span lang="en">Anatomy</span><span lang="de">Trainingslehre</span><span lang="en">Training science</span><span lang="de">Gesundheitswesen CH</span><span lang="en">Swiss healthcare</span><span lang="de">Medizinethik</span><span lang="en">Medical ethics</span></div>
+          <p class="skill-note" lang="de">Dazu kommt viel Erfahrung im Beraten, Erklären und Gruppen leiten.</p>
+          <p class="skill-note" lang="en">Plus a lot of practice advising, explaining and leading groups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="path" class="reveal">
+      <h2 lang="de">Werdegang</h2><h2 lang="en">Path</h2>
+      <p class="lead" lang="de">Vom Trainingsraum über die Sanität in die Informatik.</p>
+      <p class="lead" lang="en">From the gym floor, through the medical service, into computing.</p>
+      <ol class="tl">
+        <li class="now"><p class="meta" lang="de">seit 09/2026</p><p class="meta" lang="en">since 09/2026</p>
+          <h3 lang="de">BSc Medizininformatik</h3><h3 lang="en">BSc Medical Informatics</h3><p class="org">ZHAW School of Engineering, Winterthur</p></li>
+        <li class="now"><p class="meta" lang="de">seit 09/2026</p><p class="meta" lang="en">since 09/2026</p>
+          <h3 lang="de">Fachmann Bewegungs- und Gesundheitsförderung &amp; Kursleiter</h3><h3 lang="en">Health &amp; exercise specialist, class instructor</h3><p class="org">Wellcome Fit AG, St. Gallen · <span lang="de">u. a. Hyrox-Kurse</span><span lang="en">incl. Hyrox classes</span></p></li>
+        <li><p class="meta" lang="de">Militärdienst</p><p class="meta" lang="en">Military service</p>
+          <h3 lang="de">Einheitssanitäter</h3><h3 lang="en">Unit medic</h3><p class="org" lang="de">Schweizer Armee</p><p class="org" lang="en">Swiss Armed Forces</p></li>
+        <li><p class="meta">2024 – 2025</p>
+          <h3 lang="de">Berufsmaturität Gesundheit &amp; Soziales</h3><h3 lang="en">Vocational baccalaureate, health &amp; social care</h3><p class="org">GBS St. Gallen</p>
+          <div class="grades"><span><b>4.6</b><span lang="de">Gesamt</span><span lang="en">overall</span></span><span><b>5.0</b><span lang="de">Naturwiss.</span><span lang="en">sciences</span></span><span><b>5.0</b><span lang="de">Englisch</span><span lang="en">English</span></span></div></li>
+        <li><p class="meta">09/2024 – 09/2026</p>
+          <h3 lang="de">Fitnesstrainer &amp; Livecoach</h3><h3 lang="en">Fitness trainer &amp; live coach</h3><p class="org">Update Fitness AG</p></li>
+        <li><p class="meta">2021 – 2024</p>
+          <h3 lang="de">Lehre Fachmann Bewegungs- und Gesundheitsförderung EFZ</h3><h3 lang="en">Apprenticeship, health &amp; exercise specialist</h3><p class="org">Activ Fitness</p>
+          <div class="grades"><span><b>4.9</b><span lang="de">Gesamt</span><span lang="en">overall</span></span><span><b>5.4</b><span lang="de">Berufskenntnisse</span><span lang="en">vocational knowledge</span></span></div></li>
+      </ol>
+
+      <div class="duo" style="margin-top:30px;align-items:start">
+        <div class="card">
+          <p class="label" lang="de">Sprachen</p><p class="label" lang="en">Languages</p>
+          <div class="langs">
+            <span lang="de">Deutsch</span><span lang="en">German</span><span lang="de">Muttersprache</span><span lang="en">native</span>
+            <span lang="de">Albanisch</span><span lang="en">Albanian</span><span lang="de">Muttersprache</span><span lang="en">native</span>
+            <span lang="de">Englisch</span><span lang="en">English</span><span lang="de">fliessend</span><span lang="en">fluent</span>
+            <span lang="de">Italienisch</span><span lang="en">Italian</span><span lang="de">Grundkenntnisse</span><span lang="en">basic</span>
+          </div>
+        </div>
+        <div class="card outside">
+          <img src="assets/albion-outdoor.webp" alt="Albion beim Wandern in den Bergen" loading="lazy" width="500" height="750">
+          <div><p class="label" lang="de">Ausserhalb</p><p class="label" lang="en">Outside</p>
+          <div class="chips"><span>Hyrox</span><span lang="de">Wandern</span><span lang="en">Hiking</span><span lang="de">Motorrad</span><span lang="en">Motorcycling</span><span lang="de">Fotografie</span><span lang="en">Photography</span><span lang="de">Snowboarden</span><span lang="en">Snowboarding</span><span lang="de">Reisen</span><span lang="en">Travel</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="reveal">
+    <h2 lang="de">Sie suchen jemanden, der Medizin und Informatik zusammenbringt?</h2>
+    <h2 lang="en">Looking for someone who brings medicine and computing together?</h2>
+    <div class="btns">
+      <a class="btn primary" href="mailto:albionferati6@icloud.com">albionferati6@icloud.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/albion-ferati-529125303/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="end"><span>© 2026 Albion Ferati</span><span>St. Gallen · Winterthur</span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, listeners=[];
+  function de(){return root.dataset.lang==='de'}
+  function setLang(l){
+    root.dataset.lang=l; root.lang=l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l))});
+    document.title=l==='en'?'Albion Ferati · Medical Informatics':'Albion Ferati · Medizininformatik';
+    try{localStorage.setItem('lang',l)}catch(e){}
+    listeners.forEach(function(f){f()});
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.setLang)}});
+
+  var bar=document.getElementById('bar'), links=[].slice.call(document.querySelectorAll('nav.index a'));
+  function onScroll(){
+    bar.classList.toggle('on',scrollY>innerHeight*.6);
+    var cur=null; links.forEach(function(a){var s=document.querySelector(a.getAttribute('href')); if(s&&s.getBoundingClientRect().top<innerHeight*.4) cur=a});
+    links.forEach(function(a){a.classList.toggle('active',a===cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  var c=document.getElementById('bg'), x=c.getContext('2d'), W,H,dpr, mx=-9999,my=-9999, t=0, lines=[];
+  for(var i=0;i<7;i++) lines.push({y:(i+1)/8, speed:.25+Math.random()*.35, phase:Math.random()*1000, gap:420+Math.random()*380, a:.025+Math.random()*.04});
+  function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;}
+  size(); addEventListener('resize',size);
+  addEventListener('pointermove',function(e){mx=e.clientX*dpr;my=e.clientY*dpr},{passive:true});
+  function beat(u){
+    if(u<.08) return Math.sin(u/.08*Math.PI)*.12; if(u<.14) return 0;
+    if(u<.17) return -.25*(u-.14)/.03; if(u<.21) return -.25+1.25*(u-.17)/.04;
+    if(u<.25) return 1-1.4*(u-.21)/.04; if(u<.28) return -.4+.4*(u-.25)/.03;
+    if(u<.42) return 0; if(u<.56) return Math.sin((u-.42)/.14*Math.PI)*.22; return 0;
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var k=0;k<lines.length;k++){
+      var ln=lines[k], base=ln.y*H, gap=ln.gap*dpr, off=(t*ln.speed*dpr+ln.phase)%gap;
+      x.beginPath();
+      for(var px=0;px<=W;px+=3*dpr){
+        var u=((px+off)%gap)/gap, dy=base-my, dx=px-mx, d2=dx*dx+dy*dy;
+        var boost=1+2.2*Math.exp(-d2/(2*Math.pow(160*dpr,2)));
+        var y=base-beat(u)*18*dpr*boost; px?x.lineTo(px,y):x.moveTo(px,y);
+      }
+      var near=Math.exp(-Math.pow((base-my)/(140*dpr),2));
+      x.strokeStyle='rgba(110,168,255,'+(ln.a+near*.16)+')'; x.lineWidth=1.1*dpr; x.stroke();
+    }
+  }
+  if(reduce) draw(); else (function loop(){t++;draw();requestAnimationFrame(loop)})();
+
+  function fmt(ms){var s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+  /* MARCH demo */
+  var M=[
+    {k:'M',de:'Massive Blutung',en:'Massive bleeding',o:[['Keine','None'],['Tourniquet angelegt','Tourniquet applied'],['Druckverband','Pressure dressing']]},
+    {k:'A',de:'Atemweg',en:'Airway',o:[['Frei','Clear'],['Seitenlage','Recovery position'],['Wendl-Tubus','NPA inserted']]},
+    {k:'R',de:'Atmung',en:'Respiration',o:[['Normal, 16/min','Normal, 16/min'],['Schnell, 28/min','Fast, 28/min'],['Brustverletzung','Chest injury']]},
+    {k:'C',de:'Kreislauf',en:'Circulation',o:[['Puls 88, kräftig','Pulse 88, strong'],['Puls 120, schwach','Pulse 120, weak'],['Zugang gelegt','IV access']]},
+    {k:'H',de:'Kopf / Hypothermie',en:'Head / hypothermia',o:[['Wach, orientiert','Alert, oriented'],['Verwirrt','Confused'],['Wärmeschutz','Hypothermia prevention']]}
+  ];
+  var mSteps=document.getElementById('mSteps'), mOut=document.getElementById('mOut'), mClock=document.getElementById('mClock'), mMarks=document.getElementById('mMarks'), mBody=document.getElementById('mBody');
+  var mStart=null, mTimer=null, mRes=[], inj=[];
+  function startClock(){ if(!mStart){mStart=Date.now();mTimer=setInterval(function(){mClock.textContent=fmt(Date.now()-mStart)},250)} }
+  function mRender(){
+    var d=de(); mSteps.innerHTML='';
+    M.forEach(function(s,i){
+      var li=document.createElement('li'); li.className='step'+(i<mRes.length?' done':'')+(i===mRes.length?' cur':'');
+      var r=mRes[i];
+      li.innerHTML='<div class="h"><span class="k">'+s.k+'</span><span>'+(d?s.de:s.en)+(r?' · <span style="color:var(--muted)">'+(d?s.o[r.o][0]:s.o[r.o][1])+'</span>':'')+'</span><time>'+(r?fmt(r.t):'')+'</time></div>';
+      if(i===mRes.length){
+        var o=document.createElement('div'); o.className='opts';
+        s.o.forEach(function(op,j){var b=document.createElement('button');b.type='button';b.textContent=d?op[0]:op[1];b.onclick=function(){startClock();mRes.push({o:j,t:Date.now()-mStart});mRender()};o.appendChild(b)});
+        li.appendChild(o);
+      }
+      mSteps.appendChild(li);
+    });
+    mMarks.innerHTML=inj.map(function(p,i){return '<g><circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#ff7a6b"/><text x="'+(p.x+7)+'" y="'+(p.y+3)+'" font-size="8" fill="#ff7a6b" font-family="monospace">'+(i+1)+'</text></g>'}).join('');
+    var out='';
+    if(inj.length) out+='<span class="inj">'+(d?'Verletzungen: ':'Injuries: ')+inj.map(function(p,i){return (i+1)+' '+(d?p.de:p.en)}).join(', ')+'</span><br>';
+    if(mRes.length===M.length){
+      clearInterval(mTimer);
+      out+='<b>'+(d?'Übergabe':'Handover')+' · '+fmt(mRes[4].t)+'</b><br>'+M.map(function(s,i){return s.k+': '+(d?s.o[mRes[i].o][0]:s.o[mRes[i].o][1])}).join(' · ');
+    } else if(!out) out=d?'Wähle bei M eine Option, um zu starten. Auf dem Körper kannst du Verletzungen markieren.':'Pick an option for M to start. Tap the body to mark injuries.';
+    mOut.innerHTML=out;
+  }
+  [].forEach.call(mBody.querySelectorAll('.part'),function(p){
+    p.addEventListener('click',function(e){
+      var pt=mBody.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var q=pt.matrixTransform(mBody.getScreenCTM().inverse());
+      if(inj.length<6){startClock();inj.push({x:Math.round(q.x),y:Math.round(q.y),de:p.dataset.de,en:p.dataset.en});mRender()}
+    });
+  });
+  document.getElementById('mReset').onclick=function(){mRes=[];inj=[];mStart=null;clearInterval(mTimer);mClock.textContent='00:00';mRender()};
+  listeners.push(mRender);
+
+  /* Squat demo: same scoring for simulation and camera */
+  var sq={c:document.getElementById('sqCanvas'),v:document.getElementById('sqVideo'),knee:document.getElementById('sqKnee'),lean:document.getElementById('sqLean'),reps:document.getElementById('sqReps'),fb:document.getElementById('sqFb')};
+  var sx=sq.c.getContext('2d'), sqState={phase:'up',min:180,reps:0,msg:null,warn:false,cam:false};
+  function ang(a,b,c){var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];var d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]));return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI}
+  function lean(s,h){return Math.abs(Math.atan2(s[0]-h[0],h[1]-s[1])*180/Math.PI)}
+  function sqMsg(key){var D=de();return {
+    start:D?'Bereit. Geh in die Kniebeuge.':'Ready. Start squatting.',
+    good:D?'Gut: Tiefe erreicht.':'Good: full depth.',
+    shallow:D?'Etwas tiefer gehen.':'Go a bit deeper.',
+    lean:D?'Oberkörper aufrechter halten.':'Keep your chest up.',
+    none:D?'Keine Person erkannt.':'No person detected.',
+    load:D?'Modell wird geladen …':'Loading model …',
+    err:D?'Kamera nicht verfügbar. Die Simulation läuft weiter.':'Camera not available. Simulation keeps running.'}[key]}
+  function score(P){ // P: {s,h,k,a} in pixels
+    var k=ang(P.h,P.k,P.a), l=lean(P.s,P.h), st=sqState;
+    sq.knee.textContent=Math.round(k)+'°'; sq.lean.textContent=Math.round(l)+'°';
+    if(k<150&&l>50){st.msg='lean';st.warn=true}
+    if(st.phase==='up'&&k<120){st.phase='down';st.min=k}
+    if(st.phase==='down'){st.min=Math.min(st.min,k);
+      if(k>160){st.phase='up';st.reps++;sq.reps.textContent=st.reps;
+        if(st.min<=95){st.msg='good';st.warn=false}else{st.msg='shallow';st.warn=true}}}
+    sqFb();
+  }
+  function sqFb(){sq.fb.textContent=sqMsg(sqState.msg||'start');sq.fb.className='fb'+(sqState.warn?' warn':'')}
+  function drawFig(P,col){
+    sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle=col;sx.lineWidth=5;
+    sx.beginPath();sx.moveTo(P.s[0],P.s[1]);sx.lineTo(P.h[0],P.h[1]);sx.lineTo(P.k[0],P.k[1]);sx.lineTo(P.a[0],P.a[1]);sx.stroke();
+    if(P.head){sx.beginPath();sx.arc(P.head[0],P.head[1],14,0,7);sx.stroke()}
+    [P.s,P.h,P.k,P.a].forEach(function(p){sx.beginPath();sx.arc(p[0],p[1],5,0,7);sx.fillStyle='#ededed';sx.fill()});
+    var k=ang(P.h,P.k,P.a); sx.font='500 13px JetBrains Mono, monospace'; sx.fillStyle=col; sx.fillText(Math.round(k)+'°',P.k[0]+12,P.k[1]+4);
+  }
+  // simulation: alternates a deep rep and a shallow rep
+  var simT=0, simRep=0;
+  function simPose(){
+    var cyc=3.2, ph=(simT%cyc)/cyc, rep=Math.floor(simT/cyc), deep=rep%2===0;
+    var p=(1-Math.cos(ph*2*Math.PI))/2, minK=deep?78:118, kDeg=175-(175-minK)*p;
+    var A=[250,320], L1=78, L2=82, L3=95, r=Math.PI/180;
+    var shin=(180-kDeg)*0.42*r, K=[A[0]+L1*Math.sin(shin),A[1]-L1*Math.cos(shin)];
+    var kv=[A[0]-K[0],A[1]-K[1]], kl=Math.hypot(kv[0],kv[1]), th=kDeg*r, ux=kv[0]/kl, uy=kv[1]/kl;
+    var H=[K[0]+L2*(ux*Math.cos(th)-uy*Math.sin(th)),K[1]+L2*(ux*Math.sin(th)+uy*Math.cos(th))];
+    var lb=(180-kDeg)*0.42*r, S=[H[0]+L3*Math.sin(lb),H[1]-L3*Math.cos(lb)];
+    return {a:A,k:K,h:H,s:S,head:[S[0]+8*Math.sin(lb),S[1]-24]};
+  }
+  function frameSim(){
+    sx.clearRect(0,0,sq.c.width,sq.c.height);
+    sx.strokeStyle='rgba(255,255,255,.08)';sx.lineWidth=1;sx.beginPath();sx.moveTo(40,322);sx.lineTo(440,322);sx.stroke();
+    var P=simPose(); drawFig(P,'#6ea8ff'); score(P);
+  }
+  var simOn=true, last=performance.now(), visible=true;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(sq.c);
+  (function simLoop(now){ if(simOn){ if(visible&&!reduce){simT+=(now-last)/1000; frameSim()} else if(reduce&&simT===0){simT=1.6;frameSim()} } last=now; requestAnimationFrame(simLoop)})(performance.now());
+
+  // camera with Google MediaPipe Pose Landmarker (runs locally in the browser)
+  var landmarker=null, camBtn=document.getElementById('sqCam');
+  camBtn.onclick=async function(){
+    if(sqState.cam) return;
+    try{
+      sqState.msg='load';sqState.warn=false;sqFb();
+      var stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
+      var V='0.10.14', mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+V+'/vision_bundle.mjs');
+      var fs=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+V+'/wasm');
+      landmarker=await mp.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1});
+      sq.v.srcObject=stream; await sq.v.play();
+      simOn=false; sqState={phase:'up',min:180,reps:0,msg:'start',warn:false,cam:true}; sq.reps.textContent='0';
+      sq.v.style.display='block'; sq.c.parentNode.classList.add('cam');
+      document.getElementById('sqMode').textContent='Live · MediaPipe'; document.getElementById('sqModeEn').textContent='Live · MediaPipe';
+      camBtn.hidden=true; sqFb();
+      (function camLoop(){
+        var W=sq.c.width,H=sq.c.height, res=landmarker.detectForVideo(sq.v,performance.now());
+        sx.clearRect(0,0,W,H);
+        var lm=res.landmarks&&res.landmarks[0];
+        if(lm){
+          var L=[11,23,25,27],Rr=[12,24,26,28], vis=function(ids){return ids.reduce(function(t,i){return t+(lm[i].visibility||0)},0)};
+          var ids=vis(L)>=vis(Rr)?L:Rr, pt=function(i){return [lm[i].x*W,lm[i].y*H]};
+          var P={s:pt(ids[0]),h:pt(ids[1]),k:pt(ids[2]),a:pt(ids[3])};
+          drawFig(P,'#6ea8ff'); score(P);
+        } else {sqState.msg='none';sqState.warn=true;sqFb()}
+        requestAnimationFrame(camLoop);
+      })();
+    }catch(e){ sqState.msg='err';sqState.warn=true;sqFb(); }
+  };
+  listeners.push(sqFb);
+
+  var q=new URLSearchParams(location.search).get('lang'),saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  setLang(q==='en'||q==='de'?q:(saved||((navigator.language||'de').slice(0,2)==='de'?'de':'en')));
+})();
+</script>
+</body>
+</html>
