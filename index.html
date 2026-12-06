@@ -132,9 +132,7 @@
 
   .squat{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
   .stage{position:relative;border-radius:10px;overflow:hidden;background:#050506;aspect-ratio:4/3}
-  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.55;display:none}
   .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-  .stage.cam canvas{transform:scaleX(-1)}
   .readout{display:grid;gap:8px}
   .metric{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted)}
   .metric b{font:500 20px var(--head);color:var(--text)}
@@ -322,10 +320,9 @@
         <p class="why" lang="de">Die gleiche Technik kann in der Physiotherapie und Reha helfen, etwa bei Übungen zu Hause nach einer Knie-OP. Die Erkennung läuft komplett im Browser, und kein Video verlässt das Gerät.</p>
         <p class="why" lang="en">The same technique can help in physiotherapy and rehab, for example with home exercises after knee surgery. Detection runs entirely in the browser, and no video ever leaves the device.</p>
         <div class="demo">
-          <div class="demo-bar"><span id="sqMode" lang="de">Simulation</span><span id="sqModeEn" lang="en">Simulation</span><button class="btn-sm" id="sqCam" type="button"><span lang="de">Kamera starten</span><span lang="en">Start camera</span></button></div>
+          <div class="demo-bar"><span lang="de">Simulation · so funktioniert die Auswertung</span><span lang="en">Simulation · how the analysis works</span><span>Prototyp</span></div>
           <div class="demo-body squat">
             <div class="stage">
-              <video id="sqVideo" playsinline muted></video>
               <canvas id="sqCanvas" width="480" height="360" aria-label="Pose"></canvas>
             </div>
             <div class="readout">
@@ -333,8 +330,8 @@
               <div class="metric"><span lang="de">Oberkörper</span><span lang="en">Torso lean</span><b id="sqLean">–</b></div>
               <div class="metric"><span lang="de">Wiederholungen</span><span lang="en">Reps</span><b id="sqReps">0</b></div>
               <div class="fb" id="sqFb" aria-live="polite"></div>
-              <p class="hint" lang="de">Stell dich seitlich zur Kamera, sodass Hüfte, Knie und Fuss sichtbar sind.</p>
-              <p class="hint" lang="en">Stand side-on to the camera so hip, knee and ankle are visible.</p>
+              <p class="hint" lang="de">Die Figur macht abwechselnd eine tiefe und eine zu flache Kniebeuge.</p>
+              <p class="hint" lang="en">The figure alternates between a deep and a too-shallow squat.</p>
             </div>
           </div>
         </div>
@@ -516,19 +513,16 @@
   document.getElementById('mReset').onclick=function(){mRes=[];inj=[];mStart=null;clearInterval(mTimer);mClock.textContent='00:00';mRender()};
   listeners.push(mRender);
 
-  /* Squat demo: same scoring for simulation and camera */
-  var sq={c:document.getElementById('sqCanvas'),v:document.getElementById('sqVideo'),knee:document.getElementById('sqKnee'),lean:document.getElementById('sqLean'),reps:document.getElementById('sqReps'),fb:document.getElementById('sqFb')};
-  var sx=sq.c.getContext('2d'), sqState={phase:'up',min:180,reps:0,msg:null,warn:false,cam:false};
+  /* Squat demo: simulated squat, scored by joint angles */
+  var sq={c:document.getElementById('sqCanvas'),knee:document.getElementById('sqKnee'),lean:document.getElementById('sqLean'),reps:document.getElementById('sqReps'),fb:document.getElementById('sqFb')};
+  var sx=sq.c.getContext('2d'), sqState={phase:'up',min:180,reps:0,msg:null,warn:false};
   function ang(a,b,c){var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];var d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]));return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI}
   function lean(s,h){return Math.abs(Math.atan2(s[0]-h[0],h[1]-s[1])*180/Math.PI)}
   function sqMsg(key){var D=de();return {
     start:D?'Bereit. Geh in die Kniebeuge.':'Ready. Start squatting.',
     good:D?'Gut: Tiefe erreicht.':'Good: full depth.',
     shallow:D?'Etwas tiefer gehen.':'Go a bit deeper.',
-    lean:D?'Oberkörper aufrechter halten.':'Keep your chest up.',
-    none:D?'Keine Person erkannt.':'No person detected.',
-    load:D?'Modell wird geladen …':'Loading model …',
-    err:D?'Kamera nicht verfügbar. Die Simulation läuft weiter.':'Camera not available. Simulation keeps running.'}[key]}
+    lean:D?'Oberkörper aufrechter halten.':'Keep your chest up.'}[key]}
   function score(P){ // P: {s,h,k,a} in pixels
     var k=ang(P.h,P.k,P.a), l=lean(P.s,P.h), st=sqState;
     sq.knee.textContent=Math.round(k)+'°'; sq.lean.textContent=Math.round(l)+'°';
@@ -564,39 +558,10 @@
     sx.strokeStyle='rgba(255,255,255,.08)';sx.lineWidth=1;sx.beginPath();sx.moveTo(40,322);sx.lineTo(440,322);sx.stroke();
     var P=simPose(); drawFig(P,'#6ea8ff'); score(P);
   }
-  var simOn=true, last=performance.now(), visible=true;
+  var last=performance.now(), visible=true;
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(sq.c);
-  (function simLoop(now){ if(simOn){ if(visible&&!reduce){simT+=(now-last)/1000; frameSim()} else if(reduce&&simT===0){simT=1.6;frameSim()} } last=now; requestAnimationFrame(simLoop)})(performance.now());
+  (function simLoop(now){ if(visible&&!reduce){simT+=(now-last)/1000; frameSim()} else if(reduce&&simT===0){simT=1.6;frameSim()} last=now; requestAnimationFrame(simLoop)})(performance.now());
 
-  // camera with Google MediaPipe Pose Landmarker (runs locally in the browser)
-  var landmarker=null, camBtn=document.getElementById('sqCam');
-  camBtn.onclick=async function(){
-    if(sqState.cam) return;
-    try{
-      sqState.msg='load';sqState.warn=false;sqFb();
-      var stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
-      var V='0.10.14', mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+V+'/vision_bundle.mjs');
-      var fs=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+V+'/wasm');
-      landmarker=await mp.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1});
-      sq.v.srcObject=stream; await sq.v.play();
-      simOn=false; sqState={phase:'up',min:180,reps:0,msg:'start',warn:false,cam:true}; sq.reps.textContent='0';
-      sq.v.style.display='block'; sq.c.parentNode.classList.add('cam');
-      document.getElementById('sqMode').textContent='Live · MediaPipe'; document.getElementById('sqModeEn').textContent='Live · MediaPipe';
-      camBtn.hidden=true; sqFb();
-      (function camLoop(){
-        var W=sq.c.width,H=sq.c.height, res=landmarker.detectForVideo(sq.v,performance.now());
-        sx.clearRect(0,0,W,H);
-        var lm=res.landmarks&&res.landmarks[0];
-        if(lm){
-          var L=[11,23,25,27],Rr=[12,24,26,28], vis=function(ids){return ids.reduce(function(t,i){return t+(lm[i].visibility||0)},0)};
-          var ids=vis(L)>=vis(Rr)?L:Rr, pt=function(i){return [lm[i].x*W,lm[i].y*H]};
-          var P={s:pt(ids[0]),h:pt(ids[1]),k:pt(ids[2]),a:pt(ids[3])};
-          drawFig(P,'#6ea8ff'); score(P);
-        } else {sqState.msg='none';sqState.warn=true;sqFb()}
-        requestAnimationFrame(camLoop);
-      })();
-    }catch(e){ sqState.msg='err';sqState.warn=true;sqFb(); }
-  };
   listeners.push(sqFb);
 
   var q=new URLSearchParams(location.search).get('lang'),saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
